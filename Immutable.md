@@ -128,8 +128,8 @@ var person = new Person({});
 
 // You can validate asynchronously
 Person.validate(person, function (errors, result) {
-    console.log('errors:', result.errors); // prints errors: ['...']
-    console.log('result:', result.result); // prints result: false
+    console.log('errors:', errors); // prints errors: ['...']
+    console.log('result:', result); // prints result: false
 });
 
 // Or synchronously
@@ -151,8 +151,8 @@ var person = new Person({});
 
 // You can validate asynchronously
 Person.validateProperty(person, 'name', function (errors, result) {
-    console.log('errors:', result.errors); // prints errors: ['...']
-    console.log('result:', result.result); // prints result: false
+    console.log('errors:', errors); // prints errors: ['...']
+    console.log('result:', result); // prints result: false
 });
 
 // Or synchronously

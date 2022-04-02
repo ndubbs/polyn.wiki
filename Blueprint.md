@@ -120,13 +120,13 @@ var blueprint = new Blueprint({
 });
 
 Blueprint.validate(blueprint, { name: 'Andy' }, function (errors, result) {
-    console.log('errors:', result1.errors); // prints errors: undefined
-    console.log('result:', result1.result); // prints result: true
+    console.log('errors:', errors); // prints errors: undefined
+    console.log('result:', result); // prints result: true
 });
 
 Blueprint.validate(blueprint, { title: 'error' }, function (errors, result) {
-    console.log('errors:', result2.errors); // prints errors: ['...']
-    console.log('result:', result2.result); // prints result: false
+    console.log('errors:', errors); // prints errors: ['...']
+    console.log('result:', result); // prints result: false
 });
 ```
 
@@ -138,12 +138,12 @@ var blueprint = new Blueprint({
 });
 
 var result1 = Blueprint.validate(blueprint, { name: 'Andy' });
-console.log('errors:', result1.errors); // prints errors: undefined
-console.log('result:', result1.result); // prints result: true
+console.log('errors:', errors); // prints errors: undefined
+console.log('result:', result); // prints result: true
 
 var result2 = Blueprint.validate(blueprint, { title: 'error' });
-console.log('errors:', result2.errors); // prints errors: ['...']
-console.log('result:', result2.result); // prints result: false
+console.log('errors:', errors); // prints errors: ['...']
+console.log('result:', result); // prints result: false
 ```
 
 ### Inline validation
@@ -157,13 +157,13 @@ var myBlueprint = new Blueprint({
 });
 
 myBlueprint.validate({ name: 'Andy' }, function (errors, result) {
-    console.log('errors:', result1.errors); // prints errors: undefined
-    console.log('result:', result1.result); // prints result: true
+    console.log('errors:', errors); // prints errors: undefined
+    console.log('result:', result); // prints result: true
 });
 
 myBlueprint.validate({ title: 'error' }, function (errors, result) {
-    console.log('errors:', result2.errors); // prints errors: ['...']
-    console.log('result:', result2.result); // prints result: false
+    console.log('errors:', errors); // prints errors: ['...']
+    console.log('result:', result); // prints result: false
 });
 ```
 
@@ -298,18 +298,18 @@ var schema = new Blueprint({
 });
 
 Blueprint.validateProperty(schema, 'name', 'Trillian', function (errors, result) {
-    console.log('errors:', result1.errors); // prints errors: undefined
-    console.log('result:', result1.result); // prints result: true
+    console.log('errors:', errors); // prints errors: undefined
+    console.log('result:', result); // prints result: true
 });
 
 Blueprint.validateProperty(schema, 'name', 123, function (errors, result) {
-    console.log('errors:', result2.errors); // prints errors: ['...']
-    console.log('result:', result2.result); // prints result: false
+    console.log('errors:', errors); // prints errors: ['...']
+    console.log('result:', result); // prints result: false
 });
 
 schema.validateProperty('name', 'Trillian', function (errors, result) {
-    console.log('errors:', result1.errors); // prints errors: undefined
-    console.log('result:', result1.result); // prints result: true
+    console.log('errors:', errors); // prints errors: undefined
+    console.log('result:', result); // prints result: true
 });
 ```
 
@@ -337,8 +337,8 @@ This can also be used to validate without creating a Blueprint:
 
 ```JavaScript
 Blueprint.validateProperty({ name: 'string' }, 'name', 'Trillian', function (errors, result) {
-    console.log('errors:', result1.errors); // prints errors: undefined
-    console.log('result:', result1.result); // prints result: true
+    console.log('errors:', errors); // prints errors: undefined
+    console.log('result:', result); // prints result: true
 });
 
 var result1 = Blueprint.validate({ name: 'string' }, 'name', 'Trillian');
